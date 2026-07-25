@@ -1,0 +1,81 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  enhanced-mode: fake-ip
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+
+proxies:
+  - name: "最快但易被墙 - SS"
+    type: ss
+    server: "57.182.15.247"
+    port: 12330
+    cipher: aes-256-gcm
+    password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
+    udp: true
+
+  - name: "兼容稳定 - VMess WS"
+    type: vmess
+    server: "57.182.15.247"
+    port: 22617
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: false
+    network: ws
+    ws-opts:
+      path: "/vm"
+
+  - name: "WARP出口 - SS"
+    type: ss
+    server: "57.182.15.247"
+    port: 33197
+    cipher: aes-256-gcm
+    password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
+    udp: true
+
+  - name: "WARP出口 - VMess WS"
+    type: vmess
+    server: "57.182.15.247"
+    port: 32459
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: false
+    network: ws
+    ws-opts:
+      path: "/vm"
+
+proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies:
+      - 自动选择
+      - DIRECT
+      - "最快但易被墙 - SS"
+      - "兼容稳定 - VMess WS"
+      - "WARP出口 - SS"
+      - "WARP出口 - VMess WS"
+
+  - name: 自动选择
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "最快但易被墙 - SS"
+      - "兼容稳定 - VMess WS"
+      - "WARP出口 - SS"
+      - "WARP出口 - VMess WS"
+
+rules:
+  - MATCH,节点选择

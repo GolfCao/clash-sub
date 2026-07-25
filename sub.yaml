@@ -1,0 +1,303 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  enhanced-mode: fake-ip
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+
+proxies:
+  - name: "稳一点 - VLESS Reality"
+    type: vless
+    server: "57.182.15.247"
+    port: 38854
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    udp: true
+    tls: true
+    servername: "yahoo.com"
+    client-fingerprint: chrome
+    flow: xtls-rprx-vision
+    network: tcp
+    reality-opts:
+      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
+      short-id: "f4a3a6a8d9b06920"
+
+  - name: "稳一点 - VLESS gRPC Reality"
+    type: vless
+    server: "57.182.15.247"
+    port: 10836
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    udp: true
+    tls: true
+    servername: "www.apple.com"
+    client-fingerprint: chrome
+    network: grpc
+    reality-opts:
+      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
+      short-id: "f4a3a6a8d9b06920"
+    grpc-opts:
+      grpc-service-name: "grpc"
+
+  - name: "伪装强 - Trojan Reality"
+    type: trojan
+    server: "57.182.15.247"
+    port: 40261
+    password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    udp: true
+    sni: "yahoo.com"
+    client-fingerprint: chrome
+    network: tcp
+    reality-opts:
+      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
+      short-id: "f4a3a6a8d9b06920"
+
+  - name: "UDP快 - Hysteria2"
+    type: hysteria2
+    server: "57.182.15.247"
+    port: 17164
+    password: "35xjHtUHdbhbRr8yFTp0VIz6hbFqBF5/9QsmyAYv1ec="
+    sni: "www.microsoft.com"
+    skip-cert-verify: true
+
+  - name: "兼容老客户端 - VMess WS"
+    type: vmess
+    server: "57.182.15.247"
+    port: 22617
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: false
+    network: ws
+    ws-opts:
+      path: "/vm"
+
+  - name: "UDP快+混淆 - Hysteria2 Obfs"
+    type: hysteria2
+    server: "57.182.15.247"
+    port: 11801
+    password: "plKll5DFzo4ZKJgQJ6gAmwDLcmCAQac27F6/uGvuZZA="
+    sni: "www.microsoft.com"
+    skip-cert-verify: true
+    alpn:
+      - h3
+    obfs: salamander
+    obfs-password: "syKX5kR9MmG6y8L5k+D/+g=="
+
+  - name: "快但易被墙 - SS2022"
+    type: ss
+    server: "57.182.15.247"
+    port: 31552
+    cipher: 2022-blake3-aes-256-gcm
+    password: "OzjN+rqa1Y+pZpZ3w45mr/BvBQjVJjux9UoCCrru+pk="
+    udp: true
+
+  - name: "最快但易被墙 - SS"
+    type: ss
+    server: "57.182.15.247"
+    port: 12330
+    cipher: aes-256-gcm
+    password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
+    udp: true
+
+  - name: "新协议低延迟 - TUIC v5"
+    type: tuic
+    server: "57.182.15.247"
+    port: 41516
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    sni: "www.microsoft.com"
+    alpn:
+      - h3
+    skip-cert-verify: true
+    udp-relay-mode: native
+    congestion-controller: bbr
+
+  - name: "新协议备用 - AnyTLS"
+    type: anytls
+    server: "57.182.15.247"
+    port: 25084
+    password: "vgCd0XexOFIAi0SdUym3wtPNhF7z9ZCDETu1IcFrHwk="
+    client-fingerprint: chrome
+    udp: true
+    sni: "www.microsoft.com"
+    skip-cert-verify: true
+
+  - name: "WARP出口 - VLESS Reality"
+    type: vless
+    server: "57.182.15.247"
+    port: 20897
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    udp: true
+    tls: true
+    servername: "yahoo.com"
+    client-fingerprint: chrome
+    flow: xtls-rprx-vision
+    network: tcp
+    reality-opts:
+      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
+      short-id: "f4a3a6a8d9b06920"
+
+  - name: "WARP出口 - VLESS gRPC"
+    type: vless
+    server: "57.182.15.247"
+    port: 22789
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    udp: true
+    tls: true
+    servername: "www.yahoo.com"
+    client-fingerprint: chrome
+    network: grpc
+    reality-opts:
+      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
+      short-id: "f4a3a6a8d9b06920"
+    grpc-opts:
+      grpc-service-name: "grpc"
+
+  - name: "WARP出口 - Trojan Reality"
+    type: trojan
+    server: "57.182.15.247"
+    port: 10157
+    password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    udp: true
+    sni: "www.lovelive-anime.jp"
+    client-fingerprint: chrome
+    network: tcp
+    reality-opts:
+      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
+      short-id: "f4a3a6a8d9b06920"
+
+  - name: "WARP出口 - Hysteria2"
+    type: hysteria2
+    server: "57.182.15.247"
+    port: 23988
+    password: "35xjHtUHdbhbRr8yFTp0VIz6hbFqBF5/9QsmyAYv1ec="
+    sni: "www.microsoft.com"
+    skip-cert-verify: true
+
+  - name: "WARP出口 - VMess WS"
+    type: vmess
+    server: "57.182.15.247"
+    port: 32459
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: false
+    network: ws
+    ws-opts:
+      path: "/vm"
+
+  - name: "WARP出口 - Hysteria2 Obfs"
+    type: hysteria2
+    server: "57.182.15.247"
+    port: 11148
+    password: "plKll5DFzo4ZKJgQJ6gAmwDLcmCAQac27F6/uGvuZZA="
+    sni: "www.microsoft.com"
+    skip-cert-verify: true
+    alpn:
+      - h3
+    obfs: salamander
+    obfs-password: "syKX5kR9MmG6y8L5k+D/+g=="
+
+  - name: "WARP出口 - SS2022"
+    type: ss
+    server: "57.182.15.247"
+    port: 31061
+    cipher: 2022-blake3-aes-256-gcm
+    password: "OzjN+rqa1Y+pZpZ3w45mr/BvBQjVJjux9UoCCrru+pk="
+    udp: true
+
+  - name: "WARP出口 - SS"
+    type: ss
+    server: "57.182.15.247"
+    port: 33197
+    cipher: aes-256-gcm
+    password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
+    udp: true
+
+  - name: "WARP出口 - TUIC v5"
+    type: tuic
+    server: "57.182.15.247"
+    port: 10359
+    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    sni: "www.microsoft.com"
+    alpn:
+      - h3
+    skip-cert-verify: true
+    udp-relay-mode: native
+    congestion-controller: bbr
+
+  - name: "WARP出口 - AnyTLS"
+    type: anytls
+    server: "57.182.15.247"
+    port: 37954
+    password: "vgCd0XexOFIAi0SdUym3wtPNhF7z9ZCDETu1IcFrHwk="
+    client-fingerprint: chrome
+    udp: true
+    sni: "www.microsoft.com"
+    skip-cert-verify: true
+
+proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies:
+      - 自动选择
+      - DIRECT
+      - "稳一点 - VLESS Reality"
+      - "稳一点 - VLESS gRPC Reality"
+      - "伪装强 - Trojan Reality"
+      - "UDP快 - Hysteria2"
+      - "兼容老客户端 - VMess WS"
+      - "UDP快+混淆 - Hysteria2 Obfs"
+      - "快但易被墙 - SS2022"
+      - "最快但易被墙 - SS"
+      - "新协议低延迟 - TUIC v5"
+      - "新协议备用 - AnyTLS"
+      - "WARP出口 - VLESS Reality"
+      - "WARP出口 - VLESS gRPC"
+      - "WARP出口 - Trojan Reality"
+      - "WARP出口 - Hysteria2"
+      - "WARP出口 - VMess WS"
+      - "WARP出口 - Hysteria2 Obfs"
+      - "WARP出口 - SS2022"
+      - "WARP出口 - SS"
+      - "WARP出口 - TUIC v5"
+      - "WARP出口 - AnyTLS"
+
+  - name: 自动选择
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "稳一点 - VLESS Reality"
+      - "稳一点 - VLESS gRPC Reality"
+      - "伪装强 - Trojan Reality"
+      - "UDP快 - Hysteria2"
+      - "兼容老客户端 - VMess WS"
+      - "UDP快+混淆 - Hysteria2 Obfs"
+      - "快但易被墙 - SS2022"
+      - "最快但易被墙 - SS"
+      - "新协议低延迟 - TUIC v5"
+      - "新协议备用 - AnyTLS"
+      - "WARP出口 - VLESS Reality"
+      - "WARP出口 - VLESS gRPC"
+      - "WARP出口 - Trojan Reality"
+      - "WARP出口 - Hysteria2"
+      - "WARP出口 - VMess WS"
+      - "WARP出口 - Hysteria2 Obfs"
+      - "WARP出口 - SS2022"
+      - "WARP出口 - SS"
+      - "WARP出口 - TUIC v5"
+      - "WARP出口 - AnyTLS"
+
+rules:
+  - MATCH,节点选择
