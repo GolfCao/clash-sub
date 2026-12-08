@@ -8,6 +8,7 @@ SUB_CFA_FILE="${SUB_CFA_FILE:-$SCRIPT_DIR/sub-cfa.yaml}"
 GEN_FULL_SCRIPT="${GEN_FULL_SCRIPT:-$SCRIPT_DIR/generate-sub.sh}"
 GEN_CFA_SCRIPT="${GEN_CFA_SCRIPT:-$SCRIPT_DIR/generate-cfa-sub.sh}"
 CLASH_SUB_SERVICE_FILE="${CLASH_SUB_SERVICE_FILE:-$HOME/.config/systemd/user/clash-sub.service}"
+CLOUDFLARE_ENV_FILE="${CLOUDFLARE_ENV_FILE:-$SCRIPT_DIR/cloudflare.env}"
 
 usage() {
   printf 'Usage: %s [public-ip]\n' "$(basename "$0")" >&2
@@ -111,6 +112,58 @@ subscriptions_are_current() {
   yaml_servers_match "$SUB_FILE" "$ip" && yaml_servers_match "$SUB_CFA_FILE" "$ip"
 }
 
+cloudflare_update() {
+  local ip="$1"
+
+  if [[ ! -f "$CLOUDFLARE_ENV_FILE" ]]; then
+    return 0
+  fi
+
+  # shellcheck disable=SC1090
+  source "$CLOUDFLARE_ENV_FILE"
+
+  if [[ -z "${CF_API_TOKEN:-}" || -z "${CF_ZONE_ID:-}" || -z "${CF_RECORD_NAME:-}" ]]; then
+    printf 'Cloudflare update skipped (CF_API_TOKEN/CF_ZONE_ID/CF_RECORD_NAME not set in %s)\n' "$CLOUDFLARE_ENV_FILE" >&2
+    return 0
+  fi
+
+  local api="https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/dns_records"
+  local lookup record_id body response ok
+
+  if ! lookup="$(curl -fsS --max-time 10 \
+    -H "Authorization: Bearer ${CF_API_TOKEN}" \
+    -H "Content-Type: application/json" \
+    "${api}?type=A&name=${CF_RECORD_NAME}" 2>/dev/null)"; then
+    printf 'Cloudflare update failed (could not look up DNS record)\n' >&2
+    return 0
+  fi
+
+  record_id="$(jq -r '.result[0].id // empty' <<< "$lookup" 2>/dev/null)"
+  body="$(jq -n --arg name "$CF_RECORD_NAME" --arg ip "$ip" \
+    '{type: "A", name: $name, content: $ip, ttl: 60, proxied: false}')"
+
+  if [[ -n "$record_id" ]]; then
+    response="$(curl -fsS --max-time 10 -X PATCH \
+      -H "Authorization: Bearer ${CF_API_TOKEN}" \
+      -H "Content-Type: application/json" \
+      --data "$body" \
+      "${api}/${record_id}" 2>/dev/null)"
+  else
+    response="$(curl -fsS --max-time 10 -X POST \
+      -H "Authorization: Bearer ${CF_API_TOKEN}" \
+      -H "Content-Type: application/json" \
+      --data "$body" \
+      "$api" 2>/dev/null)"
+  fi
+
+  ok="$(jq -r '.success // false' <<< "${response:-}" 2>/dev/null)"
+  if [[ "$ok" == "true" ]]; then
+    printf 'Cloudflare DNS updated: %s -> %s\n' "$CF_RECORD_NAME" "$ip"
+  else
+    printf 'Cloudflare update failed (response: %s)\n' "${response:-<no response>}" >&2
+  fi
+}
+
 print_urls() {
   local ip="$1"
   local port route cfa_route
@@ -123,6 +176,13 @@ print_urls() {
   if [[ -n "$cfa_route" ]]; then
     cfa_route="$(normalize_route "$cfa_route")"
     printf 'CFA URL: http://%s:%s%s\n' "$ip" "$port" "$cfa_route"
+  fi
+
+  if [[ -n "${CF_RECORD_NAME:-}" ]]; then
+    printf 'Clash URL (Cloudflare): http://%s:%s%s\n' "$CF_RECORD_NAME" "$port" "$route"
+    if [[ -n "$cfa_route" ]]; then
+      printf 'CFA URL (Cloudflare): http://%s:%s%s\n' "$CF_RECORD_NAME" "$port" "$cfa_route"
+    fi
   fi
 }
 
@@ -146,14 +206,13 @@ main() {
 
   if subscriptions_are_current "$ip"; then
     printf 'Already generated for %s\n' "$ip"
-    print_urls "$ip"
-    return 0
+  else
+    "$GEN_FULL_SCRIPT" "$ip" "$SUB_FILE" >/dev/null
+    "$GEN_CFA_SCRIPT" "$ip" "$SUB_CFA_FILE" >/dev/null
+    printf 'Generated subscriptions for %s\n' "$ip"
   fi
 
-  "$GEN_FULL_SCRIPT" "$ip" "$SUB_FILE" >/dev/null
-  "$GEN_CFA_SCRIPT" "$ip" "$SUB_CFA_FILE" >/dev/null
-
-  printf 'Generated subscriptions for %s\n' "$ip"
+  cloudflare_update "$ip"
   print_urls "$ip"
 }
 

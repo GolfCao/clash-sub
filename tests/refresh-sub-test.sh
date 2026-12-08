@@ -36,6 +36,30 @@ UNIT
 
   cat > "$dir/bin/curl" <<'SH'
 #!/usr/bin/env bash
+root="$(dirname "$(dirname "$0")")"
+url=""
+for arg in "$@"; do
+  case "$arg" in
+    http*) url="$arg" ;;
+  esac
+done
+
+case "$url" in
+  https://api.cloudflare.com/client/v4/zones/*/dns_records\?*)
+    printf '%s\n' "$*" >> "$root/cloudflare-calls"
+    if [[ -f "$root/cf-record-id" ]]; then
+      printf '{"success":true,"result":[{"id":"%s"}]}\n' "$(cat "$root/cf-record-id")"
+    else
+      printf '{"success":true,"result":[]}\n'
+    fi
+    exit 0
+    ;;
+  https://api.cloudflare.com/client/v4/zones/*/dns_records/* | https://api.cloudflare.com/client/v4/zones/*/dns_records)
+    printf '%s\n' "$*" >> "$root/cloudflare-calls"
+    printf '{"success":true}\n'
+    exit 0
+    ;;
+esac
 printf '203.0.113.9\n'
 SH
   chmod +x "$dir/bin/curl"
@@ -49,6 +73,7 @@ run_refresh() {
     SUB_CFA_FILE="$dir/sub-cfa.yaml" \
     GEN_FULL_SCRIPT="$dir/generate-sub.sh" \
     GEN_CFA_SCRIPT="$dir/generate-cfa-sub.sh" \
+    CLOUDFLARE_ENV_FILE="$dir/cloudflare.env" \
     "$ROOT_DIR/refresh-sub.sh"
 }
 
@@ -168,8 +193,129 @@ SH
   assert_contains "$output" "Could not detect public IP"
 }
 
+test_cloudflare_creates_record_when_none_exists() {
+  local dir
+  dir="$(mktemp -d)"
+  make_fixture "$dir"
+
+  cat > "$dir/sub.yaml" <<'YAML'
+proxies:
+  - name: existing
+    server: "203.0.113.9"
+YAML
+  cat > "$dir/sub-cfa.yaml" <<'YAML'
+proxies:
+  - name: existing cfa
+    server: "203.0.113.9"
+YAML
+  cat > "$dir/generate-sub.sh" <<'SH'
+#!/usr/bin/env bash
+exit 99
+SH
+  cat > "$dir/generate-cfa-sub.sh" <<'SH'
+#!/usr/bin/env bash
+exit 99
+SH
+  chmod +x "$dir/generate-sub.sh" "$dir/generate-cfa-sub.sh"
+
+  cat > "$dir/cloudflare.env" <<'ENV'
+CF_API_TOKEN=testtoken
+CF_ZONE_ID=testzone
+CF_RECORD_NAME=clash.634848121.xyz
+ENV
+
+  local output
+  output="$(run_refresh "$dir")"
+
+  assert_contains "$output" "Cloudflare DNS updated: clash.634848121.xyz -> 203.0.113.9"
+  assert_contains "$output" "http://clash.634848121.xyz"
+  assert_contains "$(cat "$dir/cloudflare-calls")" "zones/testzone/dns_records"
+  assert_contains "$(cat "$dir/cloudflare-calls")" "Authorization: Bearer testtoken"
+  assert_contains "$(cat "$dir/cloudflare-calls")" "clash.634848121.xyz"
+  assert_contains "$(cat "$dir/cloudflare-calls")" "203.0.113.9"
+  assert_not_contains_stub_patch "$dir"
+}
+
+assert_not_contains_stub_patch() {
+  local dir="$1"
+  [[ "$(cat "$dir/cloudflare-calls")" != *"-X PATCH"* ]] || fail "expected create (POST), not PATCH, when no record exists"
+}
+
+test_cloudflare_updates_existing_record() {
+  local dir
+  dir="$(mktemp -d)"
+  make_fixture "$dir"
+
+  cat > "$dir/sub.yaml" <<'YAML'
+proxies:
+  - name: existing
+    server: "203.0.113.9"
+YAML
+  cat > "$dir/sub-cfa.yaml" <<'YAML'
+proxies:
+  - name: existing cfa
+    server: "203.0.113.9"
+YAML
+  cat > "$dir/generate-sub.sh" <<'SH'
+#!/usr/bin/env bash
+exit 99
+SH
+  cat > "$dir/generate-cfa-sub.sh" <<'SH'
+#!/usr/bin/env bash
+exit 99
+SH
+  chmod +x "$dir/generate-sub.sh" "$dir/generate-cfa-sub.sh"
+
+  cat > "$dir/cloudflare.env" <<'ENV'
+CF_API_TOKEN=testtoken
+CF_ZONE_ID=testzone
+CF_RECORD_NAME=clash.634848121.xyz
+ENV
+  printf 'rec-123\n' > "$dir/cf-record-id"
+
+  local output
+  output="$(run_refresh "$dir")"
+
+  assert_contains "$output" "Cloudflare DNS updated: clash.634848121.xyz -> 203.0.113.9"
+  assert_contains "$(cat "$dir/cloudflare-calls")" "zones/testzone/dns_records/rec-123"
+  assert_contains "$(cat "$dir/cloudflare-calls")" "-X PATCH"
+}
+
+test_cloudflare_skipped_when_not_configured() {
+  local dir
+  dir="$(mktemp -d)"
+  make_fixture "$dir"
+
+  cat > "$dir/sub.yaml" <<'YAML'
+proxies:
+  - name: existing
+    server: "203.0.113.9"
+YAML
+  cat > "$dir/sub-cfa.yaml" <<'YAML'
+proxies:
+  - name: existing cfa
+    server: "203.0.113.9"
+YAML
+  cat > "$dir/generate-sub.sh" <<'SH'
+#!/usr/bin/env bash
+exit 99
+SH
+  cat > "$dir/generate-cfa-sub.sh" <<'SH'
+#!/usr/bin/env bash
+exit 99
+SH
+  chmod +x "$dir/generate-sub.sh" "$dir/generate-cfa-sub.sh"
+
+  run_refresh "$dir" >/dev/null
+
+  assert_not_exists "$dir/cloudflare-calls"
+}
+
 test_prints_existing_urls_without_regenerating
 test_regenerates_when_ip_changed_then_prints_urls
 test_prints_clear_error_when_ip_detection_fails
+test_cloudflare_creates_record_when_none_exists
+test_cloudflare_updates_existing_record
+test_cloudflare_skipped_when_not_configured
 
 printf 'refresh-sub tests passed\n'

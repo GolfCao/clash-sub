@@ -15,16 +15,16 @@ dns:
 proxies:
   - name: "最快但易被墙 - SS"
     type: ss
-    server: "57.182.15.247"
-    port: 12330
+    server: "18.176.157.215"
+    port: 35681
     cipher: aes-256-gcm
     password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
     udp: true
 
   - name: "兼容稳定 - VMess WS"
     type: vmess
-    server: "57.182.15.247"
-    port: 22617
+    server: "18.176.157.215"
+    port: 31542
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     alterId: 0
     cipher: auto
@@ -36,16 +36,16 @@ proxies:
 
   - name: "WARP出口 - SS"
     type: ss
-    server: "57.182.15.247"
-    port: 33197
+    server: "18.176.157.215"
+    port: 38797
     cipher: aes-256-gcm
     password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
     udp: true
 
   - name: "WARP出口 - VMess WS"
     type: vmess
-    server: "57.182.15.247"
-    port: 32459
+    server: "18.176.157.215"
+    port: 41601
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     alterId: 0
     cipher: auto

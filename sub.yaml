@@ -15,8 +15,8 @@ dns:
 proxies:
   - name: "稳一点 - VLESS Reality"
     type: vless
-    server: "57.182.15.247"
-    port: 38854
+    server: "18.176.157.215"
+    port: 28575
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     udp: true
     tls: true
@@ -30,8 +30,8 @@ proxies:
 
   - name: "稳一点 - VLESS gRPC Reality"
     type: vless
-    server: "57.182.15.247"
-    port: 10836
+    server: "18.176.157.215"
+    port: 23401
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     udp: true
     tls: true
@@ -46,8 +46,8 @@ proxies:
 
   - name: "伪装强 - Trojan Reality"
     type: trojan
-    server: "57.182.15.247"
-    port: 40261
+    server: "18.176.157.215"
+    port: 22968
     password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     udp: true
     sni: "yahoo.com"
@@ -59,16 +59,16 @@ proxies:
 
   - name: "UDP快 - Hysteria2"
     type: hysteria2
-    server: "57.182.15.247"
-    port: 17164
+    server: "18.176.157.215"
+    port: 34225
     password: "35xjHtUHdbhbRr8yFTp0VIz6hbFqBF5/9QsmyAYv1ec="
     sni: "www.microsoft.com"
     skip-cert-verify: true
 
   - name: "兼容老客户端 - VMess WS"
     type: vmess
-    server: "57.182.15.247"
-    port: 22617
+    server: "18.176.157.215"
+    port: 31542
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     alterId: 0
     cipher: auto
@@ -80,8 +80,8 @@ proxies:
 
   - name: "UDP快+混淆 - Hysteria2 Obfs"
     type: hysteria2
-    server: "57.182.15.247"
-    port: 11801
+    server: "18.176.157.215"
+    port: 37875
     password: "plKll5DFzo4ZKJgQJ6gAmwDLcmCAQac27F6/uGvuZZA="
     sni: "www.microsoft.com"
     skip-cert-verify: true
@@ -92,24 +92,24 @@ proxies:
 
   - name: "快但易被墙 - SS2022"
     type: ss
-    server: "57.182.15.247"
-    port: 31552
+    server: "18.176.157.215"
+    port: 13139
     cipher: 2022-blake3-aes-256-gcm
     password: "OzjN+rqa1Y+pZpZ3w45mr/BvBQjVJjux9UoCCrru+pk="
     udp: true
 
   - name: "最快但易被墙 - SS"
     type: ss
-    server: "57.182.15.247"
-    port: 12330
+    server: "18.176.157.215"
+    port: 35681
     cipher: aes-256-gcm
     password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
     udp: true
 
   - name: "新协议低延迟 - TUIC v5"
     type: tuic
-    server: "57.182.15.247"
-    port: 41516
+    server: "18.176.157.215"
+    port: 15834
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     sni: "www.microsoft.com"
@@ -121,8 +121,8 @@ proxies:
 
   - name: "新协议备用 - AnyTLS"
     type: anytls
-    server: "57.182.15.247"
-    port: 25084
+    server: "18.176.157.215"
+    port: 12976
     password: "vgCd0XexOFIAi0SdUym3wtPNhF7z9ZCDETu1IcFrHwk="
     client-fingerprint: chrome
     udp: true
@@ -131,8 +131,8 @@ proxies:
 
   - name: "WARP出口 - VLESS Reality"
     type: vless
-    server: "57.182.15.247"
-    port: 20897
+    server: "18.176.157.215"
+    port: 26919
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     udp: true
     tls: true
@@ -146,8 +146,8 @@ proxies:
 
   - name: "WARP出口 - VLESS gRPC"
     type: vless
-    server: "57.182.15.247"
-    port: 22789
+    server: "18.176.157.215"
+    port: 11865
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     udp: true
     tls: true
@@ -162,8 +162,8 @@ proxies:
 
   - name: "WARP出口 - Trojan Reality"
     type: trojan
-    server: "57.182.15.247"
-    port: 10157
+    server: "18.176.157.215"
+    port: 34398
     password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     udp: true
     sni: "www.lovelive-anime.jp"
@@ -175,16 +175,16 @@ proxies:
 
   - name: "WARP出口 - Hysteria2"
     type: hysteria2
-    server: "57.182.15.247"
-    port: 23988
+    server: "18.176.157.215"
+    port: 15563
     password: "35xjHtUHdbhbRr8yFTp0VIz6hbFqBF5/9QsmyAYv1ec="
     sni: "www.microsoft.com"
     skip-cert-verify: true
 
   - name: "WARP出口 - VMess WS"
     type: vmess
-    server: "57.182.15.247"
-    port: 32459
+    server: "18.176.157.215"
+    port: 41601
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     alterId: 0
     cipher: auto
@@ -196,8 +196,8 @@ proxies:
 
   - name: "WARP出口 - Hysteria2 Obfs"
     type: hysteria2
-    server: "57.182.15.247"
-    port: 11148
+    server: "18.176.157.215"
+    port: 19185
     password: "plKll5DFzo4ZKJgQJ6gAmwDLcmCAQac27F6/uGvuZZA="
     sni: "www.microsoft.com"
     skip-cert-verify: true
@@ -208,24 +208,24 @@ proxies:
 
   - name: "WARP出口 - SS2022"
     type: ss
-    server: "57.182.15.247"
-    port: 31061
+    server: "18.176.157.215"
+    port: 13115
     cipher: 2022-blake3-aes-256-gcm
     password: "OzjN+rqa1Y+pZpZ3w45mr/BvBQjVJjux9UoCCrru+pk="
     udp: true
 
   - name: "WARP出口 - SS"
     type: ss
-    server: "57.182.15.247"
-    port: 33197
+    server: "18.176.157.215"
+    port: 38797
     cipher: aes-256-gcm
     password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
     udp: true
 
   - name: "WARP出口 - TUIC v5"
     type: tuic
-    server: "57.182.15.247"
-    port: 10359
+    server: "18.176.157.215"
+    port: 26037
     uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
     sni: "www.microsoft.com"
@@ -237,8 +237,8 @@ proxies:
 
   - name: "WARP出口 - AnyTLS"
     type: anytls
-    server: "57.182.15.247"
-    port: 37954
+    server: "18.176.157.215"
+    port: 21485
     password: "vgCd0XexOFIAi0SdUym3wtPNhF7z9ZCDETu1IcFrHwk="
     client-fingerprint: chrome
     udp: true
