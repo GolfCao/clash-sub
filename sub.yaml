@@ -8,68 +8,78 @@ dns:
   enable: true
   listen: 0.0.0.0:1053
   enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
-    - 1.1.1.1
-    - 8.8.8.8
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
 
 proxies:
   - name: "稳一点 - VLESS Reality"
     type: vless
-    server: "18.176.157.215"
-    port: 28575
-    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 30321
+    uuid: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     udp: true
     tls: true
-    servername: "yahoo.com"
+    servername: "gateway.icloud.com"
     client-fingerprint: chrome
     flow: xtls-rprx-vision
     network: tcp
     reality-opts:
-      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
-      short-id: "f4a3a6a8d9b06920"
+      public-key: "NeZsR3LXZDUL2p1Idd-aEYAyfznmKRVbijNUsWRFMhY"
+      short-id: "3e4d20efe60d02e0"
 
   - name: "稳一点 - VLESS gRPC Reality"
     type: vless
-    server: "18.176.157.215"
-    port: 23401
-    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 34771
+    uuid: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     udp: true
     tls: true
-    servername: "www.apple.com"
+    servername: "lovelive-anime.jp"
     client-fingerprint: chrome
     network: grpc
     reality-opts:
-      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
-      short-id: "f4a3a6a8d9b06920"
+      public-key: "NeZsR3LXZDUL2p1Idd-aEYAyfznmKRVbijNUsWRFMhY"
+      short-id: "3e4d20efe60d02e0"
     grpc-opts:
       grpc-service-name: "grpc"
 
   - name: "伪装强 - Trojan Reality"
     type: trojan
-    server: "18.176.157.215"
-    port: 22968
-    password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 20599
+    password: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     udp: true
-    sni: "yahoo.com"
+    sni: "lovelive-anime.jp"
     client-fingerprint: chrome
     network: tcp
     reality-opts:
-      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
-      short-id: "f4a3a6a8d9b06920"
+      public-key: "NeZsR3LXZDUL2p1Idd-aEYAyfznmKRVbijNUsWRFMhY"
+      short-id: "3e4d20efe60d02e0"
 
   - name: "UDP快 - Hysteria2"
     type: hysteria2
-    server: "18.176.157.215"
-    port: 34225
-    password: "35xjHtUHdbhbRr8yFTp0VIz6hbFqBF5/9QsmyAYv1ec="
+    server: "35.77.135.5"
+    port: 17933
+    password: "W+SZDKE5/C3wvuyIdO/P8PKvPGQG4w9pdURtFrZAfKI="
     sni: "www.microsoft.com"
     skip-cert-verify: true
 
   - name: "兼容老客户端 - VMess WS"
     type: vmess
-    server: "18.176.157.215"
-    port: 31542
-    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 15076
+    uuid: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     alterId: 0
     cipher: auto
     udp: true
@@ -80,38 +90,38 @@ proxies:
 
   - name: "UDP快+混淆 - Hysteria2 Obfs"
     type: hysteria2
-    server: "18.176.157.215"
-    port: 37875
-    password: "plKll5DFzo4ZKJgQJ6gAmwDLcmCAQac27F6/uGvuZZA="
+    server: "35.77.135.5"
+    port: 35489
+    password: "xG8+biCpwS/g9qcsox/bguj5uC1nkHYjgtQ0dlcUyS4="
     sni: "www.microsoft.com"
     skip-cert-verify: true
     alpn:
       - h3
     obfs: salamander
-    obfs-password: "syKX5kR9MmG6y8L5k+D/+g=="
+    obfs-password: "ejUA/3LZx2DPrC+y0BQKCA=="
 
   - name: "快但易被墙 - SS2022"
     type: ss
-    server: "18.176.157.215"
-    port: 13139
+    server: "35.77.135.5"
+    port: 39824
     cipher: 2022-blake3-aes-256-gcm
-    password: "OzjN+rqa1Y+pZpZ3w45mr/BvBQjVJjux9UoCCrru+pk="
+    password: "1v9UTh3p4P3nFi6cUWCgfEKYP0JgOOsJU52/G/CefXM="
     udp: true
 
   - name: "最快但易被墙 - SS"
     type: ss
-    server: "18.176.157.215"
-    port: 35681
+    server: "35.77.135.5"
+    port: 21865
     cipher: aes-256-gcm
-    password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
+    password: "4C_j9yGqsSWpzINb3kgngpk_Z6tSjR3h"
     udp: true
 
   - name: "新协议低延迟 - TUIC v5"
     type: tuic
-    server: "18.176.157.215"
-    port: 15834
-    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
-    password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 30737
+    uuid: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
+    password: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     sni: "www.microsoft.com"
     alpn:
       - h3
@@ -121,9 +131,9 @@ proxies:
 
   - name: "新协议备用 - AnyTLS"
     type: anytls
-    server: "18.176.157.215"
-    port: 12976
-    password: "vgCd0XexOFIAi0SdUym3wtPNhF7z9ZCDETu1IcFrHwk="
+    server: "35.77.135.5"
+    port: 18601
+    password: "Z+uMBn0JQNshEFhaQvFUEaeTBSIloKLOUzR0coIHCCc="
     client-fingerprint: chrome
     udp: true
     sni: "www.microsoft.com"
@@ -131,61 +141,61 @@ proxies:
 
   - name: "WARP出口 - VLESS Reality"
     type: vless
-    server: "18.176.157.215"
-    port: 26919
-    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 22389
+    uuid: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     udp: true
     tls: true
-    servername: "yahoo.com"
+    servername: "www.one-piece.com"
     client-fingerprint: chrome
     flow: xtls-rprx-vision
     network: tcp
     reality-opts:
-      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
-      short-id: "f4a3a6a8d9b06920"
+      public-key: "NeZsR3LXZDUL2p1Idd-aEYAyfznmKRVbijNUsWRFMhY"
+      short-id: "3e4d20efe60d02e0"
 
   - name: "WARP出口 - VLESS gRPC"
     type: vless
-    server: "18.176.157.215"
-    port: 11865
-    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 35925
+    uuid: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     udp: true
     tls: true
-    servername: "www.yahoo.com"
+    servername: "lovelive-anime.jp"
     client-fingerprint: chrome
     network: grpc
     reality-opts:
-      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
-      short-id: "f4a3a6a8d9b06920"
+      public-key: "NeZsR3LXZDUL2p1Idd-aEYAyfznmKRVbijNUsWRFMhY"
+      short-id: "3e4d20efe60d02e0"
     grpc-opts:
       grpc-service-name: "grpc"
 
   - name: "WARP出口 - Trojan Reality"
     type: trojan
-    server: "18.176.157.215"
-    port: 34398
-    password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 39474
+    password: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     udp: true
-    sni: "www.lovelive-anime.jp"
+    sni: "swift.org"
     client-fingerprint: chrome
     network: tcp
     reality-opts:
-      public-key: "2Au4JY6WbBdDDITll_64kYML0px1RGMp2T-aaOeXSjs"
-      short-id: "f4a3a6a8d9b06920"
+      public-key: "NeZsR3LXZDUL2p1Idd-aEYAyfznmKRVbijNUsWRFMhY"
+      short-id: "3e4d20efe60d02e0"
 
   - name: "WARP出口 - Hysteria2"
     type: hysteria2
-    server: "18.176.157.215"
-    port: 15563
-    password: "35xjHtUHdbhbRr8yFTp0VIz6hbFqBF5/9QsmyAYv1ec="
+    server: "35.77.135.5"
+    port: 14759
+    password: "W+SZDKE5/C3wvuyIdO/P8PKvPGQG4w9pdURtFrZAfKI="
     sni: "www.microsoft.com"
     skip-cert-verify: true
 
   - name: "WARP出口 - VMess WS"
     type: vmess
-    server: "18.176.157.215"
-    port: 41601
-    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 30860
+    uuid: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     alterId: 0
     cipher: auto
     udp: true
@@ -196,38 +206,38 @@ proxies:
 
   - name: "WARP出口 - Hysteria2 Obfs"
     type: hysteria2
-    server: "18.176.157.215"
-    port: 19185
-    password: "plKll5DFzo4ZKJgQJ6gAmwDLcmCAQac27F6/uGvuZZA="
+    server: "35.77.135.5"
+    port: 39259
+    password: "xG8+biCpwS/g9qcsox/bguj5uC1nkHYjgtQ0dlcUyS4="
     sni: "www.microsoft.com"
     skip-cert-verify: true
     alpn:
       - h3
     obfs: salamander
-    obfs-password: "syKX5kR9MmG6y8L5k+D/+g=="
+    obfs-password: "ejUA/3LZx2DPrC+y0BQKCA=="
 
   - name: "WARP出口 - SS2022"
     type: ss
-    server: "18.176.157.215"
-    port: 13115
+    server: "35.77.135.5"
+    port: 30340
     cipher: 2022-blake3-aes-256-gcm
-    password: "OzjN+rqa1Y+pZpZ3w45mr/BvBQjVJjux9UoCCrru+pk="
+    password: "1v9UTh3p4P3nFi6cUWCgfEKYP0JgOOsJU52/G/CefXM="
     udp: true
 
   - name: "WARP出口 - SS"
     type: ss
-    server: "18.176.157.215"
-    port: 38797
+    server: "35.77.135.5"
+    port: 25309
     cipher: aes-256-gcm
-    password: "_InPHMV7j2ikZk8WDvA5l2fAueTgmbhV"
+    password: "4C_j9yGqsSWpzINb3kgngpk_Z6tSjR3h"
     udp: true
 
   - name: "WARP出口 - TUIC v5"
     type: tuic
-    server: "18.176.157.215"
-    port: 26037
-    uuid: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
-    password: "28ac0246-702f-4fd7-9df1-7e8bdd16fad9"
+    server: "35.77.135.5"
+    port: 31641
+    uuid: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
+    password: "b4eda659-ca4b-46f2-978a-94b1eb5dbb83"
     sni: "www.microsoft.com"
     alpn:
       - h3
@@ -237,9 +247,9 @@ proxies:
 
   - name: "WARP出口 - AnyTLS"
     type: anytls
-    server: "18.176.157.215"
-    port: 21485
-    password: "vgCd0XexOFIAi0SdUym3wtPNhF7z9ZCDETu1IcFrHwk="
+    server: "35.77.135.5"
+    port: 42244
+    password: "Z+uMBn0JQNshEFhaQvFUEaeTBSIloKLOUzR0coIHCCc="
     client-fingerprint: chrome
     udp: true
     sni: "www.microsoft.com"
@@ -274,7 +284,7 @@ proxy-groups:
 
   - name: 自动选择
     type: url-test
-    url: https://www.gstatic.com/generate_204
+    url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
@@ -300,4 +310,10 @@ proxy-groups:
       - "WARP出口 - AnyTLS"
 
 rules:
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
   - MATCH,节点选择
