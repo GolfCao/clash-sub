@@ -55,6 +55,17 @@ if extra_route:
         os.environ.get("SUB_CFA_PATH", "/home/ubuntu/clash-sub/sub-cfa.yaml")
     )
 
+EXTRA_ROUTES = []
+for entry in os.environ.get("SUB_EXTRA_ROUTES", "").split(","):
+    entry = entry.strip()
+    if not entry or ":" not in entry:
+        continue
+    route_part, path_part = entry.split(":", 1)
+    route_norm = norm_route(route_part.strip())
+    path_obj = Path(path_part.strip())
+    ROUTES[route_norm] = path_obj
+    EXTRA_ROUTES.append((path_obj.stem, route_norm))
+
 
 def current_server_ip():
     try:
@@ -74,6 +85,8 @@ def subscription_links():
     links = [("Clash", f"http://{host}:{PORT}{sub_route}")]
     if extra_route:
         links.append(("CFA", f"http://{host}:{PORT}{norm_route(extra_route)}"))
+    for label, route in EXTRA_ROUTES:
+        links.append((label, f"http://{host}:{PORT}{route}"))
     return links
 
 

@@ -1,0 +1,55 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+
+proxies:
+  - name: "taiwan-zdsg3vgwdv"
+    type: vless
+    server: "34.80.58.178"
+    port: 443
+    uuid: "bee1675a-20bc-4f57-b6d0-69eb5c2b24d4"
+    udp: true
+    tls: true
+    servername: "www.apple.com"
+    client-fingerprint: chrome
+    network: tcp
+    reality-opts:
+      public-key: "sueIKWIWz3TUmYZ1_Rwls2DyyI7wB4xF53OTQZQe9j8"
+      short-id: "1ac81fb06a9226ba"
+      support-x25519mlkem768: true
+
+proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies:
+      - "taiwan-zdsg3vgwdv"
+      - DIRECT
+
+rules:
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.1/16,DIRECT,no-resolve
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择
